@@ -1,0 +1,214 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+.v-application {
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif !important;
+}
+
+/* Shell: refined enterprise banking surface */
+.v-application .lv-shell-drawer {
+    background: color-mix(in srgb, rgb(var(--v-theme-surface)) 97%, rgb(var(--v-theme-primary)) 3%) !important;
+    backdrop-filter: blur(10px) saturate(1.04);
+    -webkit-backdrop-filter: blur(10px) saturate(1.04);
+    border-right: 1px solid rgba(15, 23, 42, 0.07) !important;
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.72) inset,
+        8px 0 24px rgba(15, 23, 42, 0.03) !important;
+}
+
+.v-application.v-theme--dark .lv-shell-drawer,
+html.v-theme--dark .v-application .lv-shell-drawer {
+    background: color-mix(in srgb, rgb(var(--v-theme-surface)) 94%, rgb(var(--v-theme-primary)) 6%) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.22) inset,
+        8px 0 28px rgba(0, 0, 0, 0.16) !important;
+}
+
+/* Compact sidebar: stable scroll + crisp edge */
+.v-application .lv-shell-drawer--compact .v-navigation-drawer__content {
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    padding: 0.25rem;
+}
+
+.v-application .lv-shell-drawer--compact .lv-sidebar-list {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.v-application .lv-shell-drawer--compact .v-navigation-drawer__content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.v-application .lv-shell-drawer--compact .v-navigation-drawer__content::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.3);
+    border-radius: 999px;
+}
+
+.v-application .lv-shell-app-bar {
+    background: color-mix(in srgb, rgb(var(--v-theme-surface)) 82%, transparent) !important;
+    backdrop-filter: blur(14px) saturate(1.12);
+    -webkit-backdrop-filter: blur(14px) saturate(1.12);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.09) !important;
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.55) inset,
+        0 1px 0 rgba(255, 255, 255, 0.35) inset,
+        0 4px 16px rgba(15, 23, 42, 0.05) !important;
+}
+
+.v-application.v-theme--dark .lv-shell-app-bar,
+html.v-theme--dark .v-application .lv-shell-app-bar {
+    background: color-mix(in srgb, rgb(var(--v-theme-surface)) 78%, transparent) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.22) inset,
+        0 1px 0 rgba(255, 255, 255, 0.05) inset,
+        0 4px 18px rgba(0, 0, 0, 0.16) !important;
+}
+
+/* Cards: acrylic surface + hairline “slice” border, soft slate lift (not dense black) */
+.v-application .v-card {
+    background: color-mix(in srgb, rgb(var(--v-theme-surface)) 82%, transparent) !important;
+    backdrop-filter: blur(14px) saturate(1.12);
+    -webkit-backdrop-filter: blur(14px) saturate(1.12);
+    border: 1px solid rgba(15, 23, 42, 0.09) !important;
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.55) inset,
+        0 1px 0 rgba(255, 255, 255, 0.38) inset,
+        0 4px 16px rgba(15, 23, 42, 0.05),
+        0 1px 2px rgba(15, 23, 42, 0.04) !important;
+}
+
+.v-application.v-theme--dark .v-card,
+html.v-theme--dark .v-application .v-card {
+    background: color-mix(in srgb, rgb(var(--v-theme-surface)) 78%, transparent) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.22) inset,
+        0 1px 0 rgba(255, 255, 255, 0.05) inset,
+        0 4px 18px rgba(0, 0, 0, 0.16),
+        0 1px 2px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Danger zone: semantic tint + clean edge */
+.v-application .v-card.border-error {
+    border-color: rgba(var(--v-theme-error), 0.42) !important;
+    background: color-mix(in srgb, rgb(var(--v-theme-error)) 9%, rgb(var(--v-theme-surface)) 82%) !important;
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.45) inset,
+        0 1px 0 rgba(255, 255, 255, 0.18) inset,
+        0 4px 14px rgba(220, 38, 38, 0.07) !important;
+}
+
+.v-application.v-theme--dark .v-card.border-error,
+html.v-theme--dark .v-application .v-card.border-error {
+    border-color: rgba(var(--v-theme-error), 0.55) !important;
+    background: color-mix(in srgb, rgb(var(--v-theme-error)) 12%, rgb(var(--v-theme-surface)) 78%) !important;
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.2) inset,
+        0 1px 0 rgba(255, 255, 255, 0.04) inset,
+        0 4px 16px rgba(0, 0, 0, 0.2) !important;
+}
+
+html.v-theme--dark .v-application .feature-tile:hover {
+    border-color: rgba(255, 255, 255, 0.14) !important;
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.28) inset,
+        0 1px 0 rgba(255, 255, 255, 0.06) inset,
+        0 8px 22px rgba(0, 0, 0, 0.2),
+        0 2px 4px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Top bar user menu: clear popup edge + depth (readable on overlay / app bar) */
+.v-application .v-overlay__content.user-menu-popover {
+    border-radius: 10px;
+    overflow: visible;
+    filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.06)) drop-shadow(0 12px 28px rgba(15, 23, 42, 0.12));
+}
+
+.v-application.v-theme--dark .v-overlay__content.user-menu-popover,
+html.v-theme--dark .v-application .v-overlay__content.user-menu-popover {
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35)) drop-shadow(0 14px 36px rgba(0, 0, 0, 0.45));
+}
+
+.v-application .user-menu-list.v-list {
+    background: color-mix(in srgb, rgb(var(--v-theme-surface)) 96%, transparent) !important;
+    backdrop-filter: blur(14px) saturate(1.08);
+    -webkit-backdrop-filter: blur(14px) saturate(1.08);
+    border: 1px solid rgba(15, 23, 42, 0.14) !important;
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.75) inset,
+        0 1px 0 rgba(255, 255, 255, 0.55) inset,
+        0 1px 2px rgba(15, 23, 42, 0.06) !important;
+}
+
+.v-application.v-theme--dark .user-menu-list.v-list,
+html.v-theme--dark .v-application .user-menu-list.v-list {
+    background: color-mix(in srgb, rgb(var(--v-theme-surface)) 94%, transparent) !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.35) inset,
+        0 1px 0 rgba(255, 255, 255, 0.06) inset,
+        0 1px 2px rgba(0, 0, 0, 0.25) !important;
+}
+
+.v-application .user-menu-list.v-list .v-list-item {
+    border-radius: 6px;
+}
+
+.v-application .user-menu-list.v-list .v-list-item:hover {
+    background: rgba(var(--v-theme-primary), 0.08) !important;
+}
+
+/* Auth pages: fill viewport inside VApp */
+.v-application .guest-auth-layout {
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+/* Guest auth card: title/subtitle sit inside padded shell — no extra squeeze */
+.v-application .guest-auth-card .v-card-title {
+    padding: 0 0 0.75rem !important;
+    line-height: 1.35 !important;
+    white-space: normal !important;
+}
+
+.v-application .guest-auth-card .v-card-subtitle {
+    padding: 0 0 1.75rem !important;
+    line-height: 1.5 !important;
+    white-space: normal !important;
+}
+
+/* Dialog cards: roomy header + body alignment */
+.v-application .v-dialog .v-card > .v-card-title {
+    padding: 1.75rem 2rem 0.75rem !important;
+    line-height: 1.35 !important;
+    white-space: normal !important;
+}
+
+.v-application .v-dialog .v-card > .v-card-text {
+    padding: 0 2rem 1rem !important;
+}
+
+.v-application .v-dialog .v-card > .v-card-actions {
+    padding: 0.5rem 2rem 1.75rem !important;
+}
+
+/* Space below field outline + messages so stacked fields do not collide */
+.v-application .v-input .v-field__details {
+    padding-bottom: 0.25rem;
+}
