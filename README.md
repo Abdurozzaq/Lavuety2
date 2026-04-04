@@ -1,247 +1,249 @@
 # Lavuety 2 — Developer Documentation
 
-Starter kit admin berbasis **Laravel 10**, **Inertia.js**, **Vue 3**, dan **Vuetify 4**, dengan navigasi sidebar yang dibaca dari database, kontrol akses per permission (**Spatie Laravel Permission**), dan pengaturan aplikasi lewat **konfigurasi global** (tabel `global_configs`).
+An admin starter kit built on **Laravel 10**, **Inertia.js**, **Vue 3**, and **Vuetify 4**, with sidebar navigation loaded from the database, per-permission access control (**Spatie Laravel Permission**), and app settings via **global configuration** (`global_configs` table).
 
-![Screenshot aplikasi Lavuety 2](./frame_chrome_mac_dark.png)
+![Lavuety 2 application screenshot](./frame_chrome_mac_dark.png)
 
-## Stack teknologi
+## Technology stack
 
-| Lapisan | Teknologi |
+| Layer | Technology |
 |--------|-----------|
 | Backend | PHP ^8.1, Laravel 10 |
 | Frontend | Vue 3, Inertia (`@inertiajs/vue3`), Vite 5 |
 | UI | Vuetify 4, Material Design Icons (`@mdi/font`) |
 | Auth | Laravel Breeze (Inertia + Vue) |
 | RBAC | `spatie/laravel-permission` |
-| Routing frontend | Ziggy (`tightenco/ziggy`) |
+| Frontend routing | Ziggy (`tightenco/ziggy`) |
 
 ---
 
-## Ringkasan fitur
+## Feature overview
 
 ### Landing (Welcome)
 
-Halaman depan menampilkan nama aplikasi, tagline, dan metadata dari konfigurasi global. Tombol **Login** dan **Register** hanya relevan jika route tersedia; **Register** disembunyikan jika opsi `registration_open` (di pengaturan global) dinonaktifkan.
+The home page shows the app name, tagline, and metadata from global configuration. **Login** and **Register** only appear when the routes exist; **Register** is hidden when `registration_open` (in global settings) is disabled.
 
-### Autentikasi (Breeze + Inertia)
+### Authentication (Breeze + Inertia)
 
 - Login, logout  
-- Registrasi pengguna baru (jika registrasi dibuka) — peran default diambil dari konfigurasi `default_role` (biasanya `member`)  
-- Lupa password / reset password  
-- Verifikasi email  
-- Konfirmasi password (untuk aksi sensitif)  
-- Pengguna baru yang mendaftar mendapat role sesuai seed/konfigurasi.
+- New user registration (when registration is enabled) — default role comes from `default_role` (usually `member`)  
+- Forgot password / password reset  
+- Email verification  
+- Password confirmation (for sensitive actions)  
+- Newly registered users receive roles according to seed/configuration.
 
 ### Dashboard
 
-Ringkasan untuk pengguna yang memiliki permission `menu.dashboard.view`: KPI, distribusi peran, daftar pengguna terbaru, dan statistik terkait (total pengguna, entri menu, dll.).
+Summary for users with `menu.dashboard.view`: KPIs, role distribution, recent users, and related stats (total users, menu entries, etc.).
 
-### Profil pengguna
+### User profile
 
-- Mengubah nama dan email (perubahan email dapat memicu ulang verifikasi)  
-- Upload **avatar** (file disimpan di disk `public`; pastikan `php artisan storage:link` sudah dijalankan)  
-- Tema **light/dark**: toggle di layout mengirim `PATCH` ke `profile.theme` dan menyimpan preferensi di user
+- Change name and email (email changes may re-trigger verification)  
+- **Avatar** upload (files stored on the `public` disk; run `php artisan storage:link`)  
+- **Light/dark** theme: the layout toggle sends `PATCH` to `profile.theme` and stores the preference on the user
 
 ### Menu master
 
-CRUD item navigasi bertingkat (parent tanpa route, child memetakan ke **named route** Laravel). Setiap baris memiliki `permission_name` yang dipakai untuk menyaring sidebar — pengguna hanya melihat menu jika punya permission tersebut. Ikon memakai nama kelas MDI (mis. `mdi-view-dashboard-outline`).
+Hierarchical navigation CRUD (parent may have no route; child maps to a Laravel **named route**). Each row has a `permission_name` used to filter the sidebar — users only see items they have permission for. Icons use MDI class names (e.g. `mdi-view-dashboard-outline`).
 
-### Manajemen pengguna
+### User management
 
-Daftar pengguna: pembaruan data profil, penugasan **role** Spatie, dan penggantian **password** (sesuai permission `menu.users.manage`).
+User list: profile updates, Spatie **role** assignment, and **password** changes (subject to `menu.users.manage`).
 
-### Peran (roles)
+### Roles
 
-CRUD role dan penugasan **permission** (daftar permission mengikuti yang terdaftar di aplikasi/ seeder).
+Role CRUD and **permission** assignment (permissions follow those registered in the app / seeder).
 
-### Konfigurasi global
+### Global configuration
 
-Form terkelompok (app, company, system) untuk nilai seperti nama aplikasi, tagline, data perusahaan, **maintenance**, **buka/tutup registrasi** (`registration_open`), dan **role default** pengguna baru (`default_role`).
+Grouped forms (app, company, system) for values such as app name, tagline, company data, **maintenance**, **registration open/closed** (`registration_open`), and **default role** for new users (`default_role`).
 
-### Sidebar dinamis
+### Dynamic sidebar
 
-Struktur menu dibangun dari database, difilter oleh permission user, dan di-share ke Inertia sebagai `navMenus` (lihat middleware `HandleInertiaRequests` dan komponen `NavMenuItems`).
+Menu structure is built from the database, filtered by user permissions, and shared with Inertia as `navMenus` (see `HandleInertiaRequests` middleware and `NavMenuItems`).
 
 ---
 
-## Permission dan peran (seed default)
+## Permissions and roles (default seed)
 
-Permission inti (didefinisikan di `Database\Seeders\LavuetySeeder`):
+Core permissions (defined in `Database\Seeders\LavuetySeeder`):
 
-- Grup menu: `menu.group.dashboard`, `menu.group.manajemen`, `menu.group.pengaturan`  
-- Fitur: `menu.dashboard.view`, `menu.profile.view`, `menu.menus.manage`, `menu.users.manage`, `menu.roles.manage`, `settings.global.manage`
+- Menu groups: `menu.group.dashboard`, `menu.group.management`, `menu.group.settings`  
+- Features: `menu.dashboard.view`, `menu.profile.view`, `menu.menus.manage`, `menu.users.manage`, `menu.roles.manage`, `settings.global.manage`
 
-Peran contoh:
+Example roles:
 
-| Peran | Akses umum |
+| Role | Typical access |
 |--------|------------|
-| `super_admin` | Semua permission |
-| `moderator` | Dashboard, profil (tanpa menu master, users, roles, pengaturan global) |
-| `member` | Sama seperti moderator secara default |
+| `super_admin` | All permissions |
+| `moderator` | Dashboard, profile (no menu master, users, roles, global settings) |
+| `member` | Same as moderator by default |
 
-Pada seed, pengguna **Power Member** (`power@lavuety.test`) adalah `member` dengan permission tambahan `menu.menus.manage` agar bisa menguji menu master tanpa jadi super admin.
+In the seed, **Power Member** (`power@lavuety.test`) is a `member` with extra `menu.menus.manage` so you can test menu master without being super admin.
 
 ---
 
-## Instalasi lokal
+## Local installation
 
-Lingkungan tipikal: **Windows** dengan **Laragon** atau **XAMPP**. Keduanya menyediakan PHP dan MySQL; untuk frontend dev Anda juga membutuhkan **Node.js** (disarankan LTS) dan **Composer** terpisah jika belum termasuk di stack Anda.
+Typical setup: **Windows** with **Laragon** or **XAMPP**. Both provide PHP and MySQL; for frontend development you also need **Node.js** (LTS recommended) and **Composer** separately if not already in your stack.
 
-### Prasyarat
+### Prerequisites
 
-- PHP **8.1+** dengan ekstensi umum Laravel: `openssl`, `pdo_mysql`, `mbstring`, `tokenizer`, `xml`, `ctype`, `json`, `fileinfo` (dan `gd` jika dibutuhkan paket lain)  
+- PHP **8.1+** with common Laravel extensions: `openssl`, `pdo_mysql`, `mbstring`, `tokenizer`, `xml`, `ctype`, `json`, `fileinfo` (and `gd` if required by other packages)  
 - [Composer](https://getcomposer.org/)  
 - [Node.js](https://nodejs.org/) (LTS) + npm  
-- MySQL atau MariaDB  
-- Git (opsional, untuk clone repositori)
+- MySQL or MariaDB  
+- Git (optional, for cloning the repository)
 
-### Membuat database
+### Create a database
 
-Buat database kosong, misalnya `lavuety2`, lewat phpMyAdmin, HeidiSQL, atau CLI MySQL. Nanti isi `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` di file `.env`.
+Create an empty database, e.g. `lavuety2`, via phpMyAdmin, HeidiSQL, or the MySQL CLI. Then set `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` in `.env`.
 
-### Langkah umum (Laragon maupun XAMPP)
+### General steps (Laragon or XAMPP)
 
-1. Letakkan folder proyek di lokasi yang dilayani PHP Anda (lihat bagian Laragon/XAMPP di bawah).  
-2. Di root proyek:
+1. Place the project folder where your PHP stack serves files (see Laragon/XAMPP below).  
+2. From the project root:
 
    ```bash
    composer install
    ```
 
-3. Salin environment:
+3. Copy the environment file:
 
    ```bash
    copy .env.example .env
    ```
 
-   Pada Git Bash/Linux: `cp .env.example .env`
+   On Git Bash/Linux: `cp .env.example .env`
 
 4. Edit **`.env`**:
-   - `APP_URL` — sesuaikan dengan URL yang Anda pakai (mis. `http://lavuety2.test` untuk virtual host, atau `http://127.0.0.1:8000` jika memakai `php artisan serve`)
+   - `APP_URL` — match the URL you use (e.g. `http://lavuety2.test` for a virtual host, or `http://127.0.0.1:8000` with `php artisan serve`)
    - `DB_CONNECTION=mysql`
    - `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`
 
-5. Generate key aplikasi:
+5. Generate the application key:
 
    ```bash
    php artisan key:generate
    ```
 
-6. Migrasi dan seed:
+6. Migrate and seed:
 
    ```bash
    php artisan migrate
    php artisan db:seed
    ```
 
-   `DatabaseSeeder` memanggil `LavuetySeeder` (permission, role, menu, konfigurasi global, user demo).
+   `DatabaseSeeder` runs `LavuetySeeder` (permissions, roles, menu, global config, demo users).
 
-7. Tautan storage untuk avatar profil:
+7. Storage link for profile avatars:
 
    ```bash
    php artisan storage:link
    ```
 
-8. Dependensi frontend dan Vite (mode pengembangan):
+8. Frontend dependencies and Vite (development):
 
    ```bash
    npm install
    npm run dev
    ```
 
-   Tanpa proses Vite yang berjalan (`npm run dev`) atau tanpa build aset (`npm run build`), tampilan Inertia di lingkungan dev tidak akan lengkap.
+   Without a running Vite process (`npm run dev`) or a built asset bundle (`npm run build`), the Inertia UI will not be complete in dev.
 
-9. Jalankan aplikasi backend:
-   - **Opsi A:** `php artisan serve` lalu buka `APP_URL` yang cocok (mis. `http://127.0.0.1:8000`)  
-   - **Opsi B:** Apache virtual host mengarah ke folder **`public`** proyek (bukan ke root repo)
+9. Run the backend:
+   - **Option A:** `php artisan serve` then open the matching `APP_URL` (e.g. `http://127.0.0.1:8000`)  
+   - **Option B:** Apache virtual host pointing to the project **`public`** folder (not the repo root)
 
 ### Laragon
 
-- Letakkan proyek di folder `www` Laragon (mis. `C:\laragon\www\lavuety2`).  
-- Start **Apache** dan **MySQL** dari Laragon.  
-- Buat **virtual host** otomatis lewat menu Laragon (atau manual) agar domain seperti `lavuety2.test` mengarah ke `public`.  
-- Pastikan perintah `php` dan `composer` yang dipakai di terminal adalah milik Laragon (biasanya via **Terminal** Laragon atau PATH yang sudah diset).  
-- Sesuaikan `APP_URL` di `.env` dengan URL virtual host Anda.
+- Put the project under Laragon’s `www` folder (e.g. `C:\laragon\www\lavuety2`).  
+- Start **Apache** and **MySQL** from Laragon.  
+- Create a **virtual host** via Laragon’s menu (or manually) so a domain like `lavuety2.test` points to `public`.  
+- Ensure `php` and `composer` in your terminal come from Laragon (often via Laragon **Terminal** or a configured PATH).  
+- Set `APP_URL` in `.env` to your virtual host URL.
 
 ### XAMPP
 
-- Letakkan proyek di `C:\xampp\htdocs\lavuety2` (atau path setara).  
-- Start **Apache** dan **MySQL** dari XAMPP Control Panel.  
-- Jika Apache memakai port **8080** (bukan 80), gunakan `http://localhost:8080/...` dan set `APP_URL` sesuai (termasuk port).  
-- Konfigurasi virtual host Apache (opsional) agar document root mengarah ke `...\lavuety2\public`.  
-- Pastikan `php` di PATH mengarah ke PHP XAMPP jika menjalankan Artisan dari terminal luar.
+- Put the project under `C:\xampp\htdocs\lavuety2` (or equivalent).  
+- Start **Apache** and **MySQL** from the XAMPP Control Panel.  
+- If Apache uses port **8080** (not 80), use `http://localhost:8080/...` and set `APP_URL` accordingly (including port).  
+- Optionally configure an Apache virtual host so the document root is `...\lavuety2\public`.  
+- Ensure `php` on PATH points to XAMPP’s PHP when running Artisan from an external terminal.
 
-### Catatan path Windows
+### Windows path notes
 
-Gunakan path absolut yang konsisten; hindari spasi bermasalah di path jika memungkinkan. Jika proyek berada di folder dengan spasi, selalu jalankan perintah dari direktori root proyek yang benar.
+Use consistent absolute paths; avoid problematic spaces in paths when possible. If the project lives in a folder with spaces, always run commands from the correct project root.
 
 ---
 
-## Akun uji (setelah `db:seed`)
+## Test accounts (after `db:seed`)
 
-| Email | Password | Keterangan |
+| Email | Password | Notes |
 |--------|----------|------------|
 | `admin@lavuety.test` | `password` | Role `super_admin` |
 | `mod@lavuety.test` | `password` | Role `moderator` |
 | `member@lavuety.test` | `password` | Role `member` |
-| `power@lavuety.test` | `password` | Role `member` + permission menu master |
+| `power@lavuety.test` | `password` | Role `member` + menu master permission |
 
-**Peringatan:** Ganti password dan nonaktifkan akun demo di lingkungan production.
-
----
-
-## Alur penggunaan per menu
-
-Struktur sidebar default di seed (`MenuSeeder`) mengelompokkan menu seperti berikut.
-
-### Dashboard → Ringkasan
-
-1. Login dengan akun yang punya permission `menu.dashboard.view`.  
-2. Buka grup **Dashboard** di sidebar → **Ringkasan**.  
-3. Halaman menampilkan ringkasan statistik dan informasi peran Anda.
-
-### Manajemen → Profil
-
-1. Buka **Manajemen** → **Profil** (permission `menu.profile.view`).  
-2. Ubah nama/email, unggah avatar, simpan.  
-3. Tema dari ikon tema di toolbar: perubahan disimpan ke user lewat route `profile.theme`.
-
-### Manajemen → Menu master
-
-1. Butuh permission `menu.menus.manage`.  
-2. Tambah / edit / hapus item. Parent bisa tanpa `route_name`; child mengisi `route_name` yang sama dengan **nama route** Laravel (Ziggy) dan `permission_name` yang sudah ada di Spatie agar akses konsisten.
-
-### Manajemen → Manajemen pengguna
-
-1. Butuh `menu.users.manage`.  
-2. Pilih pengguna di daftar → perbarui profil, role, atau password sesuai form di halaman.
-
-### Manajemen → Peran
-
-1. Butuh `menu.roles.manage`.  
-2. Buat atau edit role, centang permission yang diperlukan, simpan.
-
-### Pengaturan → Konfigurasi global
-
-1. Butuh `settings.global.manage`.  
-2. Ubah nilai konfigurasi per grup lalu simpan.  
-3. Mengubah **`registration_open`** mempengaruhi apakah tautan/daftar registrasi pada halaman Welcome ditampilkan. Mengubah **`default_role`** mempengaruhi role yang diberikan ke pengguna baru saat registrasi dibuka.
+**Warning:** Change passwords and disable demo accounts in production.
 
 ---
 
-## Diagram alur autentikasi (ringkas)
+## Walkthrough by menu
+
+The default sidebar structure from the seed (`MenuSeeder`) groups menus as follows.
+
+### Dashboard → Overview
+
+1. Log in with an account that has `menu.dashboard.view`.  
+2. Open the **Dashboard** group in the sidebar → **Overview**.  
+3. The page shows summary statistics and your role information.
+
+### Management → Profile
+
+1. Open **Management** → **Profile** (`menu.profile.view`).  
+2. Change name/email, upload avatar, save.  
+3. Theme from the toolbar icon: changes are saved on the user via `profile.theme`.
+
+### Management → Menu master
+
+1. Requires `menu.menus.manage`.  
+2. Add / edit / delete items. Parent may omit `route_name`; child sets `route_name` to a Laravel **route name** (Ziggy) and `permission_name` that exists in Spatie for consistent access.
+
+### Management → User management
+
+1. Requires `menu.users.manage`.  
+2. Pick a user in the list → update profile, roles, or password via the page forms.
+
+### Management → Roles
+
+1. Requires `menu.roles.manage`.  
+2. Create or edit roles, select permissions, save.
+
+### Settings → Global configuration
+
+1. Requires `settings.global.manage`.  
+2. Change configuration values per group and save.  
+3. **`registration_open`** controls whether registration links on the Welcome page appear. **`default_role`** controls the role assigned to new users when registration is enabled.
+
+---
+
+## Authentication flow (brief)
 
 ```mermaid
 flowchart LR
   welcome[Welcome] --> login[Login]
-  welcome --> register[Register jika dibuka]
+  welcome --> register[Register if enabled]
   login --> dashboard[Dashboard]
-  register --> verify[Verifikasi email]
+  register --> verify[Email verification]
   verify --> dashboard
 ```
 
 ---
 
-## Lisensi
+## License
 
-Kerangka Laravel dan dependensi masing-masing mengikuti lisensi aslinya (mis. Laravel: MIT). Sesuaikan bagian lisensi proyek Anda jika starter ini didistribusikan ulang.
+Lavuety 2 is licensed under the MIT License. The full text is in the LICENSE file in the repository root.
+
+The Laravel framework and other third-party libraries remain under their respective licenses (e.g. Laravel, Spatie, Vue, Vuetify).

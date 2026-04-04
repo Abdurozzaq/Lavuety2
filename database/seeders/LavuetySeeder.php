@@ -19,8 +19,8 @@ class LavuetySeeder extends Seeder
 
         $permissions = [
             'menu.group.dashboard',
-            'menu.group.manajemen',
-            'menu.group.pengaturan',
+            'menu.group.management',
+            'menu.group.settings',
             'menu.dashboard.view',
             'menu.profile.view',
             'menu.menus.manage',
@@ -39,7 +39,7 @@ class LavuetySeeder extends Seeder
         $roleMod = Role::firstOrCreate(['name' => 'moderator', 'guard_name' => 'web']);
         $roleMod->syncPermissions([
             'menu.group.dashboard',
-            'menu.group.manajemen',
+            'menu.group.management',
             'menu.dashboard.view',
             'menu.profile.view',
         ]);
@@ -47,7 +47,7 @@ class LavuetySeeder extends Seeder
         $roleMember = Role::firstOrCreate(['name' => 'member', 'guard_name' => 'web']);
         $roleMember->syncPermissions([
             'menu.group.dashboard',
-            'menu.group.manajemen',
+            'menu.group.management',
             'menu.dashboard.view',
             'menu.profile.view',
         ]);
